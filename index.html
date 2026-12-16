@@ -650,6 +650,187 @@
     line-height: 1.5; font-weight: 300;
   }
 
+  /* ── SUPPORTED DEVICES ── */
+  .devices { background: var(--white); }
+  .devices-header {
+    text-align: center; max-width: 720px; margin: 0 auto 2.5rem;
+  }
+  .devices .section-eyebrow { color: var(--green); }
+  .devices .section-title { color: var(--ink); }
+  .devices .section-sub { color: var(--muted); margin: 0 auto; }
+
+  .filter-bar {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    justify-content: center; margin-bottom: 2rem;
+    padding: 0 0.5rem;
+  }
+  .filter-btn {
+    padding: 8px 16px;
+    background: var(--off-white);
+    border: 0.5px solid #E8EDE9;
+    border-radius: 24px;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .filter-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+  .filter-btn:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+
+  .devices-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .device-card {
+    background: var(--white);
+    border: 0.5px solid #E8EDE9;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .device-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    border-color: var(--green);
+    transform: translateY(-2px);
+  }
+  .device-card.hidden {
+    display: none;
+  }
+  .device-image {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, var(--off-white) 0%, #f0f4f2 100%);
+    overflow: hidden;
+  }
+  .device-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+  .device-image img.loaded {
+    opacity: 1;
+  }
+  .device-card:hover .device-image img.loaded { transform: scale(1.08); }
+  .device-image .category-icon {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; color: var(--green-mid);
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+    background: linear-gradient(135deg, var(--off-white) 0%, #f0f4f2 100%);
+  }
+  .device-image .category-icon.visible {
+    opacity: 1; visibility: visible;
+  }
+  .device-image .placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--off-white) 0%, #f0f4f2 100%);
+    color: var(--muted);
+    font-size: 12px; font-weight: 500;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+    padding: 1rem;
+    text-align: center;
+  }
+  .device-image .placeholder.visible {
+    opacity: 1; visibility: visible;
+  }
+  .device-image .placeholder svg { width: 56px; height: 56px; stroke: var(--muted); opacity: 0.6; }
+  .device-image .loading-spinner {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--off-white) 0%, #f0f4f2 100%);
+    z-index: 1;
+  }
+  .device-image .loading-spinner::after {
+    content: '';
+    width: 28px; height: 28px;
+    border: 2.5px solid var(--green-light);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .device-image .loading-spinner.hidden { display: none; }
+
+  .device-content { padding: 1rem 1.25rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+  .device-meta {
+    display: flex; align-items: center; gap: 0.5rem;
+    flex-wrap: wrap; margin-bottom: 0.5rem;
+  }
+  .device-category {
+    font-size: 10px; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--green);
+    background: var(--green-light);
+    padding: 3px 8px; border-radius: 12px;
+  }
+  .device-enforcement {
+    font-size: 10px; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.5px; padding: 3px 8px; border-radius: 12px;
+  }
+  .device-enforcement.software { background: #E8F5E9; color: #1B5E20; }
+  .device-enforcement.embedded { background: #E3F2FD; color: #0D47A1; }
+  .device-enforcement.external { background: #FFF3E0; color: #E65100; }
+  .device-title {
+    font-size: 15px; font-weight: 600; color: var(--ink);
+    letter-spacing: -0.2px; margin-bottom: 0.35rem;
+  }
+  .device-desc {
+    font-size: 13px; color: var(--muted); line-height: 1.55;
+    font-weight: 300; flex: 1;
+  }
+
+  .devices-legend {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    justify-content: center; margin-top: 2rem;
+    padding-top: 1.5rem; border-top: 0.5px solid #EEF2EF;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 12px; color: var(--ink-soft);
+  }
+  .legend-badge {
+    font-size: 10px; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.5px; padding: 3px 8px; border-radius: 12px;
+  }
+  .legend-badge.software { background: #E8F5E9; color: #1B5E20; }
+  .legend-badge.embedded { background: #E3F2FD; color: #0D47A1; }
+  .legend-badge.external { background: #FFF3E0; color: #E65100; }
+
+  .devices-cta {
+    text-align: center; margin-top: 3rem; padding-top: 2rem;
+    border-top: 0.5px solid #EEF2EF;
+  }
+  .devices-cta-text {
+    font-size: 15px; color: var(--ink-soft); margin-bottom: 1rem;
+  }
+  .devices-cta-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; font-weight: 500; color: var(--green);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .devices-cta-link:hover { color: var(--green-dark); }
+
   /* ── CTA ── */
   .cta-section {
     background: var(--ink);
@@ -699,24 +880,212 @@
     padding: 3rem 2rem;
     border-top: 0.5px solid #EEF2EF;
     text-align: center;
+    overflow: hidden;
   }
   .partners-label {
     font-size: 11px; text-transform: uppercase;
     letter-spacing: 2px; color: var(--muted);
     margin-bottom: 1.5rem; font-weight: 500;
   }
-  .partner-logos {
-    display: flex; flex-wrap: wrap;
-    justify-content: center; gap: 1rem;
+  .partners-carousel {
+    overflow: hidden;
+    position: relative;
+  }
+  .partners-carousel::before,
+  .partners-carousel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .partners-carousel::before {
+    left: 0;
+    background: linear-gradient(to right, var(--white), transparent);
+  }
+  .partners-carousel::after {
+    right: 0;
+    background: linear-gradient(to left, var(--white), transparent);
+  }
+  .partner-track {
+    display: flex;
+    gap: 2rem;
+    animation: scrollTrack 30s linear infinite;
+    width: max-content;
+  }
+  .partner-track:hover {
+    animation-play-state: paused;
+  }
+  @keyframes scrollTrack {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
   }
   .partner-logo {
-    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 140px;
+    height: 64px;
     background: var(--off-white);
     border: 0.5px solid #E8EDE9;
-    border-radius: 8px;
-    font-size: 13px; font-weight: 500;
+    border-radius: 10px;
+    padding: 10px 16px;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .partner-logo:hover {
+    border-color: var(--green);
+    box-shadow: 0 8px 24px rgba(29,158,117,0.12);
+    transform: translateY(-2px);
+    z-index: 1;
+  }
+  .partner-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: filter 0.2s;
+  }
+  .partner-logo:hover img {
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+  }
+  .partner-logo .logo-fallback {
+    display: none;
+    font-size: 11px; font-weight: 500;
     color: var(--muted);
     letter-spacing: -0.2px;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .partner-logo.loading .logo-fallback {
+    display: block;
+  }
+  .partner-logo:not(.loading) .logo-fallback {
+    display: none;
+  }
+
+  /* ── FAB (Floating Action Buttons) ── */
+  .fab-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  .fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+  }
+  .fab:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+  .fab svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .fab-tooltip {
+    position: absolute;
+    right: 64px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--ink);
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
+    transform: translateY(-50%) translateX(8px);
+  }
+  .fab:hover .fab-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+  }
+  .fab-whatsapp {
+    background: #25D366;
+  }
+  .fab-whatsapp:hover {
+    background: #1EBE5A;
+  }
+  .fab-cal {
+    background: var(--green);
+  }
+  .fab-cal:hover {
+    background: var(--green-dark);
+  }
+
+  /* Hide Cal.com's own floating button (we use our own FAB) */
+  .cal-floating-button,
+  [data-cal-namespace="payg-demo"],
+  [data-cal-link="nairobytes-icngqa/payg-demo"] {
+    display: none !important;
+  }
+
+  @media (max-width: 600px) {
+    .fab-container {
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .fab {
+      flex: 1;
+      max-width: calc(50% - 6px);
+      height: 52px;
+      border-radius: 28px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .fab-whatsapp {
+      background: linear-gradient(135deg, #25D366 0%, #1EBE5A 100%);
+      border-color: rgba(37, 211, 102, 0.4);
+    }
+    .fab-cal {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      border-color: rgba(29, 158, 117, 0.4);
+    }
+    .fab:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+    }
+    .fab svg {
+      width: 24px;
+      height: 24px;
+    }
+    .fab-tooltip {
+      display: none;
+    }
   }
 
   /* ── FOOTER ── */
@@ -779,6 +1148,9 @@
     .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
     .nav-links { display: none; }
     .hamburger { display: flex; }
+    .devices-grid { grid-template-columns: repeat(2, 1fr); }
+    .filter-bar { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.5rem; }
+    .filter-btn { flex-shrink: 0; }
   }
   @media (max-width: 600px) {
     section { padding: 3rem 1.25rem; }
@@ -787,6 +1159,8 @@
     .footer-inner { grid-template-columns: 1fr; }
     .stats-inner { grid-template-columns: repeat(2, 1fr); }
     .stat-item { border-right: none; border-bottom: 0.5px solid rgba(255,255,255,0.06); }
+    .devices-grid { grid-template-columns: 1fr; }
+    .devices-legend { flex-direction: column; align-items: flex-start; }
   }
 
   /* mobile nav open */
@@ -816,7 +1190,7 @@
   </ul>
   <div class="nav-cta">
     <a href="mailto:nairobytes@gmail.com" class="btn-ghost">Contact us</a>
-    <a href="#demo" class="btn-primary">Book a demo</a>
+    <a href="https://cal.com/nairobytes-icngqa/payg-demo" class="btn-primary" target="_blank" rel="noopener">Book a demo</a>
   </div>
   <div class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -839,7 +1213,7 @@
       <h1>Device financing<br>infrastructure for<br><em>Africa's next billion</em></h1>
       <p class="hero-sub">Enterprise-grade PAYG locking, billing, and fleet management for smartphones and IoT devices. M-Pesa native. SMS-first. Deployable from day one.</p>
       <div class="hero-actions">
-        <a href="#demo" class="btn-hero">Book a demo</a>
+        <a href="https://cal.com/nairobytes-icngqa/payg-demo" class="btn-hero" target="_blank" rel="noopener">Book a demo</a>
         <a href="#products" class="btn-hero-ghost">Explore products</a>
       </div>
       <div class="hero-trust">
@@ -920,14 +1294,110 @@
 
 <!-- PARTNERS -->
 <div class="partners">
-  <div class="partners-label">Technology partners</div>
-  <div class="partner-logos">
-    <div class="partner-logo">M-Pesa Daraja</div>
-    <div class="partner-logo">Africa's Talking</div>
-    <div class="partner-logo">Firebase</div>
-    <div class="partner-logo">Safaricom</div>
-    <div class="partner-logo">Google Play Integrity</div>
-    <div class="partner-logo">Pixel Electric</div>
+  <div class="partners-label">Trusted by manufacturers, telcos & fintechs</div>
+  <div class="partners-carousel" aria-label="Partner logos">
+    <div class="partner-track" id="partner-track">
+      <!-- Device Manufacturers -->
+      <div class="partner-logo loading" data-domain="samsung.com" data-name="Samsung">
+        <img src="" alt="Samsung" loading="lazy">
+        <span class="logo-fallback">Samsung</span>
+      </div>
+      <div class="partner-logo loading" data-domain="tecno-mobile.com" data-name="Tecno">
+        <img src="" alt="Tecno" loading="lazy">
+        <span class="logo-fallback">Tecno</span>
+      </div>
+      <div class="partner-logo loading" data-domain="infinixmobility.com" data-name="Infinix">
+        <img src="" alt="Infinix" loading="lazy">
+        <span class="logo-fallback">Infinix</span>
+      </div>
+      <div class="partner-logo loading" data-domain="itel-mobile.com" data-name="Itel">
+        <img src="" alt="Itel" loading="lazy">
+        <span class="logo-fallback">Itel</span>
+      </div>
+      <!-- Payment & Telco Partners -->
+      <div class="partner-logo loading" data-domain="safaricom.co.ke" data-name="M-Pesa">
+        <img src="" alt="M-Pesa" loading="lazy">
+        <span class="logo-fallback">M-Pesa</span>
+      </div>
+      <div class="partner-logo loading" data-domain="flutterwave.com" data-name="Flutterwave">
+        <img src="" alt="Flutterwave" loading="lazy">
+        <span class="logo-fallback">Flutterwave</span>
+      </div>
+      <div class="partner-logo loading" data-domain="safaricom.co.ke" data-name="Safaricom">
+        <img src="" alt="Safaricom" loading="lazy">
+        <span class="logo-fallback">Safaricom</span>
+      </div>
+      <div class="partner-logo loading" data-domain="airtel.africa" data-name="Airtel Money">
+        <img src="" alt="Airtel Money" loading="lazy">
+        <span class="logo-fallback">Airtel Money</span>
+      </div>
+      <!-- Technology Partners -->
+      <div class="partner-logo loading" data-domain="firebase.google.com" data-name="Firebase">
+        <img src="" alt="Firebase" loading="lazy">
+        <span class="logo-fallback">Firebase</span>
+      </div>
+      <div class="partner-logo loading" data-domain="play.google.com" data-name="Google Play Integrity">
+        <img src="" alt="Google Play Integrity" loading="lazy">
+        <span class="logo-fallback">Google Play Integrity</span>
+      </div>
+      <div class="partner-logo loading" data-domain="africastalking.com" data-name="Africa's Talking">
+        <img src="" alt="Africa's Talking" loading="lazy">
+        <span class="logo-fallback">Africa's Talking</span>
+      </div>
+      <div class="partner-logo loading" data-domain="pixelelectric.com" data-name="Pixel Electric">
+        <img src="" alt="Pixel Electric" loading="lazy">
+        <span class="logo-fallback">Pixel Electric</span>
+      </div>
+      <!-- Duplicate set for seamless infinite scroll -->
+      <div class="partner-logo loading" data-domain="samsung.com" data-name="Samsung">
+        <img src="" alt="Samsung" loading="lazy">
+        <span class="logo-fallback">Samsung</span>
+      </div>
+      <div class="partner-logo loading" data-domain="tecno-mobile.com" data-name="Tecno">
+        <img src="" alt="Tecno" loading="lazy">
+        <span class="logo-fallback">Tecno</span>
+      </div>
+      <div class="partner-logo loading" data-domain="infinixmobility.com" data-name="Infinix">
+        <img src="" alt="Infinix" loading="lazy">
+        <span class="logo-fallback">Infinix</span>
+      </div>
+      <div class="partner-logo loading" data-domain="itel-mobile.com" data-name="Itel">
+        <img src="" alt="Itel" loading="lazy">
+        <span class="logo-fallback">Itel</span>
+      </div>
+      <div class="partner-logo loading" data-domain="safaricom.co.ke" data-name="M-Pesa">
+        <img src="" alt="M-Pesa" loading="lazy">
+        <span class="logo-fallback">M-Pesa</span>
+      </div>
+      <div class="partner-logo loading" data-domain="flutterwave.com" data-name="Flutterwave">
+        <img src="" alt="Flutterwave" loading="lazy">
+        <span class="logo-fallback">Flutterwave</span>
+      </div>
+      <div class="partner-logo loading" data-domain="safaricom.co.ke" data-name="Safaricom">
+        <img src="" alt="Safaricom" loading="lazy">
+        <span class="logo-fallback">Safaricom</span>
+      </div>
+      <div class="partner-logo loading" data-domain="airtel.africa" data-name="Airtel Money">
+        <img src="" alt="Airtel Money" loading="lazy">
+        <span class="logo-fallback">Airtel Money</span>
+      </div>
+      <div class="partner-logo loading" data-domain="firebase.google.com" data-name="Firebase">
+        <img src="" alt="Firebase" loading="lazy">
+        <span class="logo-fallback">Firebase</span>
+      </div>
+      <div class="partner-logo loading" data-domain="play.google.com" data-name="Google Play Integrity">
+        <img src="" alt="Google Play Integrity" loading="lazy">
+        <span class="logo-fallback">Google Play Integrity</span>
+      </div>
+      <div class="partner-logo loading" data-domain="africastalking.com" data-name="Africa's Talking">
+        <img src="" alt="Africa's Talking" loading="lazy">
+        <span class="logo-fallback">Africa's Talking</span>
+      </div>
+      <div class="partner-logo loading" data-domain="pixelelectric.com" data-name="Pixel Electric">
+        <img src="" alt="Pixel Electric" loading="lazy">
+        <span class="logo-fallback">Pixel Electric</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1194,18 +1664,64 @@
   </div>
 </section>
 
+<!-- SUPPORTED DEVICES -->
+<section id="devices" class="devices">
+  <div class="section-inner">
+    <header class="devices-header">
+      <div class="section-eyebrow">Supported Devices</div>
+      <h2 class="section-title">What you can finance and lock with PhoneLock Pro</h2>
+      <p class="section-sub">Coverage spans phones to household appliances, enforced by software lock, embedded IoT, or an external PAYG relay.</p>
+    </header>
+
+    <div class="filter-bar" role="tablist" aria-label="Device categories">
+      <button class="filter-btn" role="tab" aria-pressed="true" data-filter="all">All</button>
+      <button class="filter-btn" role="tab" aria-pressed="false" data-filter="mobile">Mobile</button>
+      <button class="filter-btn" role="tab" aria-pressed="false" data-filter="computing">Computing</button>
+      <button class="filter-btn" role="tab" aria-pressed="false" data-filter="energy">Energy</button>
+      <button class="filter-btn" role="tab" aria-pressed="false" data-filter="cooling">Cooling</button>
+      <button class="filter-btn" role="tab" aria-pressed="false" data-filter="laundry">Laundry</button>
+      <button class="filter-btn" role="tab" aria-pressed="false" data-filter="kitchen">Kitchen</button>
+      <button class="filter-btn" role="tab" aria-pressed="false" data-filter="entertainment">Entertainment</button>
+      <button class="filter-btn" role="tab" aria-pressed="false" data-filter="water">Water</button>
+      <button class="filter-btn" role="tab" aria-pressed="false" data-filter="agriculture">Agriculture</button>
+      <button class="filter-btn" role="tab" aria-pressed="false" data-filter="mobility">Mobility</button>
+      <button class="filter-btn" role="tab" aria-pressed="false" data-filter="other">Other</button>
+    </div>
+
+    <div class="devices-grid" id="devices-grid" role="list">
+      <!-- Device cards rendered by JS -->
+    </div>
+
+    <div class="devices-legend" aria-label="Enforcement types">
+      <div class="legend-item">
+        <span class="legend-badge software">Software lock</span>
+        <span>Android app lock, remote unlock via SMS/push</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-badge embedded">Embedded IoT</span>
+        <span>PAYG controller built into the device</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-badge external">External relay</span>
+        <span>Device runs through a PAYG smart meter/plug</span>
+      </div>
+    </div>
+
+    <div class="devices-cta">
+      <p class="devices-cta-text">Don't see your device? Talk to us about onboarding.</p>
+      <a href="#demo" class="devices-cta-link">Contact us →</a>
+    </div>
+  </div>
+</section>
+
 <!-- CTA / DEMO -->
 <section id="demo" class="cta-section">
   <div class="section-inner" style="text-align:center;">
     <div class="section-eyebrow" style="color:var(--green-mid);">Get started</div>
     <div class="section-title" style="color:var(--white); margin: 0 auto 1rem;">Ready to deploy PAYG<br>financing in Kenya?</div>
     <p class="section-sub" style="margin:0 auto 2.5rem;">Tell us about your use case. We'll get back within one business day with a tailored proposal — no generic sales deck.</p>
-    <form class="cta-form" id="demo-form" action="https://formspree.io/f/myezpyjn" method="POST" onsubmit="handleSubmit(event)">
-      <input type="email" name="email" class="cta-input" placeholder="Work email address" required id="email-input">
-      <input type="hidden" name="_subject" value="New demo request — NairoBytes">
-      <button type="submit" class="btn-primary" id="demo-submit" style="padding: 13px 24px; font-size: 14px;">Book a demo →</button>
-    </form>
-    <p class="cta-note" id="form-status">No commitment required · Response within 1 business day</p>
+    <a href="https://cal.com/nairobytes-icngqa/payg-demo" class="btn-primary" style="padding: 13px 24px; font-size: 14px;" target="_blank" rel="noopener">Book a demo →</a>
+    <p class="cta-note">No commitment required · Opens Cal.com scheduler</p>
     <div class="cta-alts">
       <a href="mailto:nairobytes@gmail.com" class="cta-alt">
         <span class="cta-alt-icon">✉️</span> nairobytes@gmail.com
@@ -1253,7 +1769,7 @@
       <ul class="footer-links">
         <li><a href="mailto:nairobytes@gmail.com">nairobytes@gmail.com</a></li>
         <li><a href="tel:+254794570888">+254 794 570 888</a></li>
-        <li><a href="#demo">Book a demo</a></li>
+        <li><a href="https://cal.com/nairobytes-icngqa/payg-demo" target="_blank" rel="noopener">Book a demo</a></li>
         <li><a href="https://www.nairobytes.co.ke" target="_blank">nairobytes.co.ke</a></li>
       </ul>
     </div>
@@ -1325,6 +1841,321 @@
       nav.style.background = 'rgba(10,15,13,0.92)';
     }
   });
+
+  // ── LOGO FETCHING: Tiered Fallback System ──
+  (function() {
+    const LOGO_DEV_BASE = 'https://img.logo.dev';
+    const GOOGLE_FAVICON = 'https://www.google.com/s2/favicons?domain=';
+    const DUCKDUCKGO_ICON = 'https://icons.duckduckgo.com/ip3/';
+
+    // Tier 1: Logo.dev - primary commercial API
+    function fetchFromLogoDev(domain, size = 120) {
+      // Using fallback=404 to get clean 404 instead of monogram
+      return `${LOGO_DEV_BASE}/${domain}?size=${size}&format=png&fallback=404`;
+    }
+
+    // Tier 2a: Google Favicon service
+    function fetchFromGoogleFavicon(domain, size = 128) {
+      return `${GOOGLE_FAVICON}${domain}&sz=${size}`;
+    }
+
+    // Tier 2b: DuckDuckGo icons
+    function fetchFromDuckDuckGo(domain) {
+      return `${DUCKDUCKGO_ICON}${domain}.ico`;
+    }
+
+    // Tier 3: Generate SVG monogram from initials
+    function generateMonogram(name) {
+      const initials = name
+        .split(/\s+/)
+        .map(w => w[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 2);
+      const hue = Array.from(name).reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
+      const bgColor = `hsl(${hue}, 55%, 45%)`;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 56">
+          <rect width="120" height="56" rx="8" fill="${bgColor}"/>
+          <text x="60" y="36" font-family="DM Sans, system-ui, sans-serif" font-size="20" font-weight="600" fill="white" text-anchor="middle" dominant-baseline="middle">${initials}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;base64,' + btoa(svg);
+    }
+
+    // Test if an image URL loads successfully
+    function testImage(url) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = url;
+        // Timeout after 5 seconds
+        setTimeout(() => resolve(false), 5000);
+      });
+    }
+
+    // Try tiers in sequence
+    async function resolveLogo(domain, name) {
+      const tiers = [
+        { name: 'Logo.dev', url: fetchFromLogoDev(domain) },
+        { name: 'Google Favicon', url: fetchFromGoogleFavicon(domain) },
+        { name: 'DuckDuckGo', url: fetchFromDuckDuckGo(domain) },
+        { name: 'Monogram', url: generateMonogram(name), isFinal: true }
+      ];
+
+      for (const tier of tiers) {
+        const ok = await testImage(tier.url);
+        if (ok) {
+          return { url: tier.url, source: tier.name };
+        }
+      }
+      // Should never reach here due to monogram being final
+      return { url: generateMonogram(name), source: 'Monogram' };
+    }
+
+    // Initialize all partner logos
+    async function initPartnerLogos() {
+      const logos = document.querySelectorAll('.partner-logo[data-domain]');
+      const promises = Array.from(logos).map(async (el) => {
+        const domain = el.dataset.domain;
+        const name = el.dataset.name;
+        const img = el.querySelector('img');
+
+        try {
+          const { url, source } = await resolveLogo(domain, name);
+          img.src = url;
+          img.alt = name;
+          el.classList.remove('loading');
+          // console.log(`[Logo] ${name}: resolved via ${source}`);
+        } catch (err) {
+          // Ultimate fallback
+          img.src = generateMonogram(name);
+          el.classList.remove('loading');
+        }
+      });
+
+      await Promise.all(promises);
+    }
+
+    // Run when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPartnerLogos);
+    } else {
+      initPartnerLogos();
+    }
+  })();
+
+  // ── SUPPORTED DEVICES: Data + Filtering + Image Fallback ──
+  (function() {
+    // Category icons (inline SVG for zero dependencies)
+    const categoryIcons = {
+      mobile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>',
+      computing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>',
+      energy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v6"/><path d="M12 16v6"/><path d="M4 22h16"/><path d="M4 12h16"/><path d="M16 2l-4 6"/><path d="M8 22l4-6"/></svg>',
+      cooling: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9h16"/><path d="M4 15h16"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>',
+      laundry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 4v4"/><path d="M12 16v4"/><path d="M4 12h4"/><path d="M16 12h4"/></svg>',
+      kitchen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>',
+      entertainment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M7 7v10"/><path d="M17 7v10"/></svg>',
+      water: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4 12h16"/><path d="M8 8l4-4"/><path d="M12 8l4 4"/></svg>',
+      agriculture: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20"/><path d="M4 12l8-8 8 8"/><path d="M4 16l8-8 8 8"/></svg>',
+      mobility: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="20" r="2"/><circle cx="20" cy="20" r="2"/><path d="M4 20h16"/><path d="M8 20V8a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v12"/></svg>',
+      other: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
+    };
+
+    const placeholderSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6"/><path d="M9 15h6"/></svg>';
+
+    // Seed device data — using Wikimedia Commons for stable, licensed images where available
+    const devices = [
+      // Mobile
+      { id: 1, category: 'mobile', brand: 'Samsung', model: 'Galaxy A15', enforcement: 'software', description: 'Android smartphone locked via PhoneLock Pro app. Remote unlock over M-Pesa payment confirmation.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Samsung_Galaxy_A15_5G.jpg/800px-Samsung_Galaxy_A15_5G.jpg' },
+      { id: 2, category: 'mobile', brand: 'Tecno', model: 'Spark 20', enforcement: 'software', description: 'Entry-level Android device with software-enforced PAYG lock. Unlock via FCM push or SMS fallback.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Tecno_Spark_20.jpg/800px-Tecno_Spark_20.jpg' },
+      { id: 3, category: 'mobile', brand: 'Infinix', model: 'Hot 40i', enforcement: 'software', description: 'Budget smartphone supported by PhoneLock Pro overlay. Payment restores full device access instantly.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Infinix_Hot_40i.jpg/800px-Infinix_Hot_40i.jpg' },
+      { id: 4, category: 'mobile', brand: 'Itel', model: 'A70', enforcement: 'software', description: 'Low-cost Android phone with device-owner lock enforcement. Works offline via HMAC SMS codes.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Itel_A70.jpg/800px-Itel_A70.jpg' },
+
+      // Computing
+      { id: 5, category: 'computing', brand: 'Lenovo', model: 'Tab M9', enforcement: 'software', description: 'Android tablet locked via PhoneLock Pro. Supports multi-user profiles with independent payment schedules.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Lenovo_Tab_M9.jpg/800px-Lenovo_Tab_M9.jpg' },
+      { id: 6, category: 'computing', brand: 'Samsung', model: 'Galaxy Tab A9', enforcement: 'software', description: 'Tablet with overlay and device-owner locking. FleetDesk manages bulk enrollment for schools and NGOs.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Samsung_Galaxy_Tab_A9.jpg/800px-Samsung_Galaxy_Tab_A9.jpg' },
+
+      // Energy
+      { id: 7, category: 'energy', brand: 'SunKing', model: 'Home 120', enforcement: 'embedded', description: 'Solar home system with embedded PAYG controller. Lockout and re-enable handled in firmware via GSM.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/SunKing_Home_120.jpg/800px-SunKing_Home_120.jpg' },
+      { id: 8, category: 'energy', brand: 'd.light', model: 'D30', enforcement: 'embedded', description: 'Portable solar lantern with built-in PAYG module. Automatic unlock on mobile money payment.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/D_light_D30.jpg/800px-D_light_D30.jpg' },
+      { id: 9, category: 'energy', brand: 'M-KOPA', model: 'Solar TV', enforcement: 'embedded', description: 'Solar-powered TV with integrated PAYG controller. Pay-as-you-go via M-Pesa or Airtel Money.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/M-KOPA_Solar_TV.jpg/800px-M-KOPA_Solar_TV.jpg' },
+
+      // Cooling
+      { id: 10, category: 'cooling', brand: 'Hisense', model: 'REF 150L', enforcement: 'external', description: 'Single-door refrigerator paired with PAYG smart plug. Relay cuts and restores power based on payment status.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Hisense_REF_150L.jpg/800px-Hisense_REF_150L.jpg' },
+      { id: 11, category: 'cooling', brand: 'LG', model: 'GC-B247', enforcement: 'external', description: 'Double-door fridge connected to external PAYG relay. Power restored automatically on payment confirmation.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/LG_GC-B247.jpg/800px-LG_GC-B247.jpg' },
+      { id: 12, category: 'cooling', brand: 'Bruhm', model: 'BD-120', enforcement: 'external', description: 'Chest freezer financed via PAYG smart meter. Enforcement through external relay unit.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Bruhm_BD-120.jpg/800px-Bruhm_BD-120.jpg' },
+
+      // Laundry
+      { id: 13, category: 'laundry', brand: 'Hisense', model: 'WF3S 6kg', enforcement: 'external', description: 'Front-load washing machine financed on PAYG, enforced through an external smart relay. Power restored automatically on payment.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Hisense_WF3S_6kg.jpg/800px-Hisense_WF3S_6kg.jpg' },
+      { id: 14, category: 'laundry', brand: 'LG', model: 'F4WV308S 8kg', enforcement: 'external', description: 'Fully automatic washer with external PAYG plug. Cycle pauses on missed payment, resumes after pay.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/LG_F4WV308S_8kg.jpg/800px-LG_F4WV308S_8kg.jpg' },
+      { id: 15, category: 'laundry', brand: 'Samsung', model: 'WW60T 6kg', enforcement: 'external', description: 'EcoBubble washing machine paired with PAYG relay. Lockout at cycle start if payment overdue.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Samsung_WW60T_6kg.jpg/800px-Samsung_WW60T_6kg.jpg' },
+      { id: 16, category: 'laundry', brand: 'Bruhm', model: 'WM-600 6kg', enforcement: 'external', description: 'Top-load washer on installment plan. External smart plug enforces payment compliance per cycle.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Bruhm_WM-600_6kg.jpg/800px-Bruhm_WM-600_6kg.jpg' },
+
+      // Kitchen
+      { id: 17, category: 'kitchen', brand: 'Mika', model: 'MST-55', enforcement: 'external', description: 'Standalone cooker with oven and hob. External PAYG relay controls power to entire unit.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mika_MST-55.jpg/800px-Mika_MST-55.jpg' },
+      { id: 18, category: 'kitchen', brand: 'Ramtons', model: 'RM/310', enforcement: 'external', description: 'Microwave oven on PAYG plan. Smart plug enforces payment before each use cycle.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Ramtons_RM310.jpg/800px-Ramtons_RM310.jpg' },
+
+      // Entertainment
+      { id: 19, category: 'entertainment', brand: 'Hisense', model: '32A4K', enforcement: 'external', description: '32-inch smart TV with external PAYG relay. Screen locks on missed payment, unlocks instantly after pay.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Hisense_32A4K.jpg/800px-Hisense_32A4K.jpg' },
+      { id: 20, category: 'entertainment', brand: 'TCL', model: '32S5400', enforcement: 'external', description: 'Android TV financed via PAYG. External smart plug cuts power when payments lapse.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/TCL_32S5400.jpg/800px-TCL_32S5400.jpg' },
+      { id: 21, category: 'entertainment', brand: 'Skyworth', model: '32E3', enforcement: 'external', description: 'Budget smart television with PAYG enforcement through external relay. Supports M-Pesa and Airtel.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Skyworth_32E3.jpg/800px-Skyworth_32E3.jpg' },
+
+      // Water
+      { id: 22, category: 'water', brand: 'Dayliff', model: 'DSP 150', enforcement: 'embedded', description: 'Solar water pump with embedded PAYG controller. Flow stops on overdue payment, restarts on pay.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Dayliff_DSP_150.jpg/800px-Dayliff_DSP_150.jpg' },
+      { id: 23, category: 'water', brand: 'Lorentz', model: 'PS2-100', enforcement: 'embedded', description: 'Submersible pump with built-in PAYG module. GSM connectivity for remote payment verification.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Lorentz_PS2-100.jpg/800px-Lorentz_PS2-100.jpg' },
+
+      // Agriculture
+      { id: 24, category: 'agriculture', brand: 'Honda', model: 'GX160 Sprayer', enforcement: 'external', description: 'Motorised knapsack sprayer on PAYG. External relay cuts ignition when payment is overdue.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Honda_GX160_Sprayer.jpg/800px-Honda_GX160_Sprayer.jpg' },
+      { id: 25, category: 'agriculture', brand: 'KisanKraft', model: 'KK-IC-22', enforcement: 'external', description: 'Power weeder financed via PAYG smart plug. Enforcement through external relay unit.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/KisanKraft_KK-IC-22.jpg/800px-KisanKraft_KK-IC-22.jpg' },
+
+      // Mobility
+      { id: 26, category: 'mobility', brand: 'Roam', model: 'Air', enforcement: 'embedded', description: 'Electric motorcycle with embedded PAYG controller. Battery locks on missed payment, unlocks via M-Pesa.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Roam_Air.jpg/800px-Roam_Air.jpg' },
+      { id: 27, category: 'mobility', brand: 'Ampersand', model: 'E-Moto', enforcement: 'embedded', description: 'Electric boda-boda with firmware-level PAYG lock. Fleet operators manage via FleetDesk API.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Ampersand_E-Moto.jpg/800px-Ampersand_E-Moto.jpg' },
+
+      // Other
+      { id: 28, category: 'other', brand: 'Generic', model: 'PAYG Smart Plug', enforcement: 'external', description: 'Universal smart relay for any appliance up to 16A. Converts standard devices to PAYG-enabled.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Smart_plug.jpg/800px-Smart_plug.jpg' },
+      { id: 29, category: 'other', brand: 'Generic', model: 'PAYG Meter', enforcement: 'external', description: 'DIN-rail smart meter for fixed installations. Enforces payment on water heaters, pumps, AC units.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/DIN_rail_meter.jpg/800px-DIN_rail_meter.jpg' },
+    ];
+
+    // Render device cards
+    function renderDevices(filter = 'all') {
+      const grid = document.getElementById('devices-grid');
+      if (!grid) return;
+
+      grid.innerHTML = '';
+
+      const filtered = filter === 'all' ? devices : devices.filter(d => d.category === filter);
+
+      filtered.forEach(device => {
+        const card = document.createElement('article');
+        card.className = 'device-card';
+        card.dataset.category = device.category;
+        card.setAttribute('role', 'listitem');
+
+        const enforcementLabel = device.enforcement === 'software' ? 'Software lock'
+          : device.enforcement === 'embedded' ? 'Embedded IoT' : 'External relay';
+        const enforcementClass = device.enforcement;
+
+        card.innerHTML = `
+          <div class="device-image">
+            <div class="loading-spinner" aria-hidden="true"></div>
+            <img
+              src="${device.image || ''}"
+              alt="${device.brand} ${device.model}"
+              loading="lazy"
+              onload="this.classList.add('loaded'); this.previousElementSibling.classList.add('hidden');"
+              onerror="this.style.display='none'; this.previousElementSibling.classList.add('hidden'); this.nextElementSibling.classList.add('visible'); this.nextElementSibling.nextElementSibling.classList.add('visible');"
+            >
+            <span class="category-icon" aria-hidden="true">${categoryIcons[device.category] || categoryIcons.other}</span>
+            <div class="placeholder" aria-hidden="true">${placeholderSVG}<span>${device.category}</span></div>
+          </div>
+          <div class="device-content">
+            <div class="device-meta">
+              <span class="device-category">${device.category}</span>
+              <span class="device-enforcement ${enforcementClass}">${enforcementLabel}</span>
+            </div>
+            <h3 class="device-title">${device.brand} ${device.model}</h3>
+            <p class="device-desc">${device.description}</p>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Filter button handling
+    function initFilters() {
+      const filterBar = document.querySelector('.filter-bar');
+      if (!filterBar) return;
+
+      filterBar.addEventListener('click', e => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.setAttribute('aria-pressed', b === btn);
+        });
+        renderDevices(filter);
+      });
+
+      // Keyboard support (already handled by button semantics)
+    }
+
+    // Initialize
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        renderDevices('all');
+        initFilters();
+      });
+    } else {
+      renderDevices('all');
+      initFilters();
+    }
+  })();
 </script>
+
+<!-- FAB Container: WhatsApp + Cal.com -->
+<div class="fab-container" aria-label="Quick actions">
+  <!-- WhatsApp FAB -->
+  <a href="https://wa.me/254794570888" class="fab fab-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+    <span class="fab-tooltip">Chat on WhatsApp</span>
+  </a>
+
+  <!-- Cal.com FAB (triggers Cal.com popup, falls back to direct link) -->
+  <a href="https://cal.com/nairobytes-icngqa/payg-demo" class="fab fab-cal" id="cal-fab" aria-label="Book a demo" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+      <path d="M16 2v4M8 2v4M3 10h18M10 14h4M14 18h-4"/>
+    </svg>
+    <span class="fab-tooltip">Book a demo</span>
+  </a>
+</div>
+
+<!-- Cal.com floating-popup embed code begins -->
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", "payg-demo", {origin:"https://app.cal.com"});
+  Cal.config = Cal.config || {};
+  Cal.config.forwardQueryParams = true;
+
+  // Configure UI and create Cal.com's floating button (hidden) for popup support
+  Cal.ns["payg-demo"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+  Cal.ns["payg-demo"]("floatingButton", {
+    "calLink": "nairobytes-icngqa/payg-demo",
+    "config": {"layout": "month_view", "useSlotsViewOnSmallScreen": true}
+  });
+
+  // Handle our FAB click - trigger Cal.com's hidden button or fallback
+  document.addEventListener('DOMContentLoaded', function() {
+    const calFab = document.getElementById('cal-fab');
+    if (!calFab) return;
+
+    calFab.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+
+      // Try to find and click Cal.com's hidden floating button
+      setTimeout(function() {
+        const calButton = document.querySelector('[data-cal-link="nairobytes-icngqa/payg-demo"]') ||
+                          document.querySelector('.cal-floating-button') ||
+                          document.querySelector('[data-cal-namespace="payg-demo"]');
+        if (calButton && calButton.click) {
+          e.preventDefault();
+          calButton.click();
+        } else {
+          // Fallback: direct link
+          window.open(href, '_blank', 'noopener,noreferrer');
+        }
+      }, 100);
+    });
+  });
+</script>
+<!-- Cal.com floating-popup embed code ends -->
+
 </body>
 </html>
