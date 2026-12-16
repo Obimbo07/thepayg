@@ -4,8 +4,164 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NairoBytes — Device Financing Infrastructure for Africa</title>
+<meta name="description" content="Enterprise-grade PAYG locking, billing, and fleet management for smartphones and IoT devices in Africa. M-Pesa native. SMS-first. Deployable from day one.">
+<meta name="keywords" content="device financing, PAYG, pay-as-you-go, M-Pesa, smartphone financing, IoT financing, Kenya, Africa, microfinance, asset financing">
+<meta name="author" content="NairoBytes Ltd">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://thepayg.tech/">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thepayg.tech/">
+<meta property="og:title" content="NairoBytes — Device Financing Infrastructure for Africa">
+<meta property="og:description" content="Enterprise-grade PAYG locking, billing, and fleet management for smartphones and IoT devices. M-Pesa native. SMS-first. Deployable from day one.">
+<meta property="og:image" content="https://thepayg.tech/images/og-default.jpg">
+<meta property="og:site_name" content="NairoBytes">
+<meta property="og:locale" content="en_KE">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://thepayg.tech/">
+<meta name="twitter:title" content="NairoBytes — Device Financing Infrastructure for Africa">
+<meta name="twitter:description" content="Enterprise-grade PAYG locking, billing, and fleet management for smartphones and IoT devices. M-Pesa native. SMS-first.">
+<meta name="twitter:image" content="https://thepayg.tech/images/og-default.jpg">
+<meta name="twitter:site" content="@NairoBytes">
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "NairoBytes Ltd",
+  "alternateName": "NairoBytes",
+  "url": "https://thepayg.tech",
+  "logo": "https://thepayg.tech/images/logo.png",
+  "description": "Device financing infrastructure for Africa. PAYG locking, billing, and fleet management for smartphones and IoT devices.",
+  "foundingDate": "2024",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Red Commercial Complex, 1st Floor",
+    "addressLocality": "Nairobi",
+    "addressCountry": "KE"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+254-794-570-888",
+    "contactType": "sales",
+    "email": "nairobytes@gmail.com",
+    "availableLanguage": ["English", "Swahili"]
+  },
+  "sameAs": [
+    "https://www.nairobytes.co.ke",
+    "https://cal.com/nairobytes-icngqa/payg-demo"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "PhoneLock Pro",
+  "description": "Software-only PAYG for Android smartphones. Pre-installed before sale. Works on Samsung, Tecno, Infinix, and Itel running Android 14–16.",
+  "brand": { "@type": "Brand", "name": "NairoBytes" },
+  "category": "Software",
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock",
+    "priceCurrency": "KES",
+    "description": "Contact for enterprise pricing"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "SolarLock",
+  "description": "GSM-enabled IoT control module for solar lights, torches, and home energy systems. Hardware relay physically cuts power on missed payment.",
+  "brand": { "@type": "Brand", "name": "NairoBytes" },
+  "category": "IoT Hardware",
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock",
+    "priceCurrency": "KES",
+    "description": "Contact for enterprise pricing"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "FleetDesk",
+  "description": "White-label admin dashboard and REST API for financial institutions, telcos, and device distributors managing PAYG fleets at scale.",
+  "brand": { "@type": "Brand", "name": "NairoBytes" },
+  "category": "SaaS",
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock",
+    "priceCurrency": "KES",
+    "description": "Contact for enterprise pricing"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is PhoneLock Pro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PhoneLock Pro is a software-only PAYG solution for Android smartphones. It locks devices via overlay and Device Owner mode, unlocking remotely via M-Pesa payment confirmation through FCM push or SMS HMAC fallback."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does PAYG device financing work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Customer pays via M-Pesa (STK push, Paybill, or USSD). Our backend verifies payment via Safaricom Daraja webhook, sends a signed unlock command via FCM (or SMS for offline devices), and the device verifies locally and unlocks in under 2 seconds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which devices are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We support smartphones (Samsung, Tecno, Infinix, Itel), tablets, solar home systems, refrigerators, washing machines, TVs, water pumps, agricultural equipment, and electric motorcycles. Enforcement is via software lock, embedded IoT, or external PAYG relay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the security bypass-proof?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We implement 8 security layers: composite hardware fingerprinting (IMEI + CPU serial + SIM ICCID), Google Play Integrity attestation, RS256-signed unlock commands, HMAC offline codes, runtime threat detection (Frida, Magisk, Xposed, ADB, clock rollback), and Android Keystore/StrongBox hardware-backed key storage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is this for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Microfinance institutions, telcos & mobile operators, device distributors, and SACCOs & cooperatives in East Africa who want to offer device financing with automated enforcement."
+      }
+    }
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<link rel="alternate" type="application/rss+xml" title="NairoBytes Blog" href="/blog/rss.xml">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1176,8 +1332,9 @@
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="main-nav">
+<header class="site-header" role="banner">
+  <!-- NAV -->
+  <nav id="main-nav" aria-label="Main navigation">
   <a href="#" class="nav-logo">
     <div class="nav-logo-icon">🔐</div>
   </a>
@@ -1196,37 +1353,40 @@
     <span></span><span></span><span></span>
   </div>
 </nav>
+</header>
+
+<main id="main-content" role="main">
 
 <!-- HERO -->
-<section class="hero" id="home">
+<section class="hero" id="home" aria-labelledby="hero-title">
   <div class="hero-bg">
     <div class="hero-grid-lines"></div>
     <div class="hero-glow"></div>
     <div class="hero-glow-2"></div>
   </div>
-  <div class="hero-inner">
-    <div>
-      <div class="hero-eyebrow">
-        <span class="hero-eyebrow-dot"></span>
-        Built for East Africa · Nairobi, Kenya
-      </div>
-      <h1>Device financing<br>infrastructure for<br><em>Africa's next billion</em></h1>
-      <p class="hero-sub">Enterprise-grade PAYG locking, billing, and fleet management for smartphones and IoT devices. M-Pesa native. SMS-first. Deployable from day one.</p>
-      <div class="hero-actions">
-        <a href="https://cal.com/nairobytes-icngqa/payg-demo" class="btn-hero" target="_blank" rel="noopener">Book a demo</a>
-        <a href="#products" class="btn-hero-ghost">Explore products</a>
-      </div>
-      <div class="hero-trust">
-        <span class="hero-trust-label">Works with</span>
-        <div class="hero-trust-chips">
-          <span class="trust-chip">Samsung</span>
-          <span class="trust-chip">Tecno</span>
-          <span class="trust-chip">Infinix</span>
-          <span class="trust-chip">Itel</span>
-          <span class="trust-chip">M-Pesa</span>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          Built for East Africa · Nairobi, Kenya
+        </div>
+        <h1 id="hero-title">Device financing<br>infrastructure for<br><em>Africa's next billion</em></h1>
+        <p class="hero-sub">Enterprise-grade PAYG locking, billing, and fleet management for smartphones and IoT devices. M-Pesa native. SMS-first. Deployable from day one.</p>
+        <div class="hero-actions">
+          <a href="https://cal.com/nairobytes-icngqa/payg-demo" class="btn-hero" target="_blank" rel="noopener">Book a demo</a>
+          <a href="#products" class="btn-hero-ghost">Explore products</a>
+        </div>
+        <div class="hero-trust">
+          <span class="hero-trust-label">Works with</span>
+          <div class="hero-trust-chips">
+            <span class="trust-chip" itemprop="worksWith">Samsung</span>
+            <span class="trust-chip" itemprop="worksWith">Tecno</span>
+            <span class="trust-chip" itemprop="worksWith">Infinix</span>
+            <span class="trust-chip" itemprop="worksWith">Itel</span>
+            <span class="trust-chip" itemprop="worksWith">M-Pesa</span>
+          </div>
         </div>
       </div>
-    </div>
     <div class="hero-visual">
       <div style="position:relative;">
         <div class="phone-frame">
@@ -1402,17 +1562,19 @@
 </div>
 
 <!-- PRODUCTS -->
-<section id="products" class="products">
+<section id="products" class="products" aria-labelledby="products-title">
   <div class="section-inner">
     <div class="section-eyebrow">Products</div>
-    <div class="section-title">Three products.<br>One backend.</div>
+    <h2 id="products-title" class="section-title">Three products.<br>One backend.</h2>
     <p class="section-sub">Clients choose the deployment mode that fits their hardware. All three connect to the same cloud, admin dashboard, and billing engine.</p>
     <div class="products-grid">
-      <div class="product-card featured">
+      <article class="product-card featured" itemprop="offers" itemscope itemtype="https://schema.org/Product">
+        <meta itemprop="name" content="PhoneLock Pro">
+        <meta itemprop="category" content="Software">
         <div class="product-tag">Core product</div>
-        <div class="product-icon">📱</div>
-        <div class="product-name">PhoneLock Pro</div>
-        <div class="product-desc">Software-only PAYG for Android smartphones. Pre-installed before sale. No manufacturer partnership required. Works on Samsung, Tecno, Infinix, and Itel running Android 14–16.</div>
+        <div class="product-icon" aria-hidden="true">📱</div>
+        <h3 class="product-name" itemprop="name">PhoneLock Pro</h3>
+        <p class="product-desc" itemprop="description">Software-only PAYG for Android smartphones. Pre-installed before sale. No manufacturer partnership required. Works on Samsung, Tecno, Infinix, and Itel running Android 14–16.</p>
         <ul class="product-features">
           <li>Overlay + Device Owner locking</li>
           <li>Internet unlock via FCM in under 2 seconds</li>
@@ -1421,12 +1583,14 @@
           <li>Composite hardware fingerprint binding</li>
           <li>Factory reset protection</li>
         </ul>
-      </div>
-      <div class="product-card">
+      </article>
+      <article class="product-card" itemprop="offers" itemscope itemtype="https://schema.org/Product">
+        <meta itemprop="name" content="SolarLock">
+        <meta itemprop="category" content="IoT Hardware">
         <div class="product-tag">IoT hardware</div>
-        <div class="product-icon">⚡</div>
-        <div class="product-name">SolarLock</div>
-        <div class="product-desc">GSM-enabled IoT control module for solar lights, torches, and home energy systems. A hardware relay physically cuts power on missed payment — impossible to bypass in software.</div>
+        <div class="product-icon" aria-hidden="true">⚡</div>
+        <h3 class="product-name" itemprop="name">SolarLock</h3>
+        <p class="product-desc" itemprop="description">GSM-enabled IoT control module for solar lights, torches, and home energy systems. A hardware relay physically cuts power on missed payment — impossible to bypass in software.</p>
         <ul class="product-features">
           <li>ESP32 + SIM800L GSM control unit</li>
           <li>Hardware relay — physical power cutoff</li>
@@ -1435,12 +1599,14 @@
           <li>Energy usage tracking and reporting</li>
           <li>Shared backend with PhoneLock Pro</li>
         </ul>
-      </div>
-      <div class="product-card">
+      </article>
+      <article class="product-card" itemprop="offers" itemscope itemtype="https://schema.org/Product">
+        <meta itemprop="name" content="FleetDesk">
+        <meta itemprop="category" content="SaaS">
         <div class="product-tag">B2B platform</div>
-        <div class="product-icon">🏢</div>
-        <div class="product-name">FleetDesk</div>
-        <div class="product-desc">White-label admin dashboard and REST API for financial institutions, telcos, and device distributors managing PAYG fleets at scale. Deploy under your own brand.</div>
+        <div class="product-icon" aria-hidden="true">🏢</div>
+        <h3 class="product-name" itemprop="name">FleetDesk</h3>
+        <p class="product-desc" itemprop="description">White-label admin dashboard and REST API for financial institutions, telcos, and device distributors managing PAYG fleets at scale. Deploy under your own brand.</p>
         <ul class="product-features">
           <li>Full white-label — your brand, your UI</li>
           <li>Fleet view: lock status, heartbeat, payments</li>
@@ -1449,49 +1615,49 @@
           <li>Agent portal for field sales teams</li>
           <li>REST API for CRM/ERP integration</li>
         </ul>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section id="how">
+<section id="how" aria-labelledby="how-title">
   <div class="section-inner">
     <div class="how-inner">
       <div>
         <div class="section-eyebrow">How it works</div>
-        <div class="section-title">Payment to unlock<br>in under 2 seconds</div>
+        <h2 id="how-title" class="section-title">Payment to unlock<br>in under 2 seconds</h2>
         <p class="section-sub">Our two-path unlock system ensures customers can always access their device after paying — whether they have internet or not.</p>
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">1</div>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-num" aria-hidden="true">1</div>
             <div>
-              <div class="step-title">Customer pays via M-Pesa</div>
-              <div class="step-desc">Payment is made using any M-Pesa channel — STK push, Paybill, or USSD. No app required to initiate payment.</div>
+              <h3 class="step-title">Customer pays via M-Pesa</h3>
+              <p class="step-desc">Payment is made using any M-Pesa channel — STK push, Paybill, or USSD. No app required to initiate payment.</p>
             </div>
-          </div>
-          <div class="step">
-            <div class="step-num">2</div>
+          </li>
+          <li class="step">
+            <div class="step-num" aria-hidden="true">2</div>
             <div>
-              <div class="step-title">Backend verifies payment</div>
-              <div class="step-desc">Safaricom's Daraja webhook hits our Cloud Function within milliseconds. Payment amount, reference, and registered number are all validated.</div>
+              <h3 class="step-title">Backend verifies payment</h3>
+              <p class="step-desc">Safaricom's Daraja webhook hits our Cloud Function within milliseconds. Payment amount, reference, and registered number are all validated.</p>
             </div>
-          </div>
-          <div class="step">
-            <div class="step-num">3</div>
+          </li>
+          <li class="step">
+            <div class="step-num" aria-hidden="true">3</div>
             <div>
-              <div class="step-title">Signed unlock command sent</div>
-              <div class="step-desc">An RS256-signed unlock command is pushed to the device via FCM. If the device is offline, an HMAC SMS code is sent to the registered number.</div>
+              <h3 class="step-title">Signed unlock command sent</h3>
+              <p class="step-desc">An RS256-signed unlock command is pushed to the device via FCM. If the device is offline, an HMAC SMS code is sent to the registered number.</p>
             </div>
-          </div>
-          <div class="step">
-            <div class="step-num">4</div>
+          </li>
+          <li class="step">
+            <div class="step-num" aria-hidden="true">4</div>
             <div>
-              <div class="step-title">Device verifies and unlocks</div>
-              <div class="step-desc">The app verifies the signature or validates the SMS code locally against the device IMEI. If valid, the device unlocks immediately — no server round-trip needed.</div>
+              <h3 class="step-title">Device verifies and unlocks</h3>
+              <p class="step-desc">The app verifies the signature or validates the SMS code locally against the device IMEI. If valid, the device unlocks immediately — no server round-trip needed.</p>
             </div>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
       <div class="unlock-visual">
         <div class="unlock-label">Live unlock flow</div>
@@ -1540,127 +1706,127 @@
 </section>
 
 <!-- SECURITY -->
-<section id="security" class="security">
+<section id="security" class="security" aria-labelledby="security-title">
   <div class="section-inner">
     <div class="section-eyebrow">Security</div>
-    <div class="section-title">Built to be unbypassed.</div>
+    <h2 id="security-title" class="section-title">Built to be unbypassed.</h2>
     <p class="section-sub">Every security layer assumes the one below it has been compromised. We engineer for customers who have physical access, root tools, and technical knowledge.</p>
-    <div class="security-grid">
-      <div class="security-item">
-        <div class="security-item-icon">🔑</div>
-        <div class="security-item-title">Composite hardware binding</div>
-        <div class="security-item-desc">IMEI + CPU silicon serial + SIM ICCID + baseband version fused into one HMAC fingerprint. Changing any single value triggers an immediate alert and lock.</div>
-      </div>
-      <div class="security-item">
-        <div class="security-item-icon">🛡️</div>
-        <div class="security-item-title">Play Integrity attestation</div>
-        <div class="security-item-desc">Device attestation runs on every heartbeat. Rooted, emulated, or custom-ROM devices automatically fail and are hard-locked — no admin action required.</div>
-      </div>
-      <div class="security-item">
-        <div class="security-item-icon">📜</div>
-        <div class="security-item-title">Signed unlock commands</div>
-        <div class="security-item-desc">FCM unlock payloads are RS256-signed. The app verifies the server's public key before applying any unlock. Replayed or forged commands are silently rejected.</div>
-      </div>
-      <div class="security-item">
-        <div class="security-item-icon">💬</div>
-        <div class="security-item-title">HMAC offline codes</div>
-        <div class="security-item-desc">SMS unlock codes are device-specific, time-windowed, and ICCID-bound. A stolen code cannot be used on a different device or outside the 2-hour validity window.</div>
-      </div>
-      <div class="security-item">
-        <div class="security-item-icon">🔬</div>
-        <div class="security-item-title">Runtime threat detection</div>
-        <div class="security-item-desc">Detects Frida, Xposed, Magisk, ADB, emulators, debuggers, and clock rollback attacks in real time. Any detection triggers immediate hard lock and a backend alert.</div>
-      </div>
-      <div class="security-item">
-        <div class="security-item-icon">🧱</div>
-        <div class="security-item-title">Hardware Keystore</div>
-        <div class="security-item-desc">All tokens stored in Android Keystore with StrongBox/TEE hardware binding. Keys are physically unextractable — immune to EMMC dump and cold boot attacks.</div>
-      </div>
-    </div>
+    <ul class="security-grid">
+      <li class="security-item">
+        <div class="security-item-icon" aria-hidden="true">🔑</div>
+        <h3 class="security-item-title">Composite hardware binding</h3>
+        <p class="security-item-desc">IMEI + CPU silicon serial + SIM ICCID + baseband version fused into one HMAC fingerprint. Changing any single value triggers an immediate alert and lock.</p>
+      </li>
+      <li class="security-item">
+        <div class="security-item-icon" aria-hidden="true">🛡️</div>
+        <h3 class="security-item-title">Play Integrity attestation</h3>
+        <p class="security-item-desc">Device attestation runs on every heartbeat. Rooted, emulated, or custom-ROM devices automatically fail and are hard-locked — no admin action required.</p>
+      </li>
+      <li class="security-item">
+        <div class="security-item-icon" aria-hidden="true">📜</div>
+        <h3 class="security-item-title">Signed unlock commands</h3>
+        <p class="security-item-desc">FCM unlock payloads are RS256-signed. The app verifies the server's public key before applying any unlock. Replayed or forged commands are silently rejected.</p>
+      </li>
+      <li class="security-item">
+        <div class="security-item-icon" aria-hidden="true">💬</div>
+        <h3 class="security-item-title">HMAC offline codes</h3>
+        <p class="security-item-desc">SMS unlock codes are device-specific, time-windowed, and ICCID-bound. A stolen code cannot be used on a different device or outside the 2-hour validity window.</p>
+      </li>
+      <li class="security-item">
+        <div class="security-item-icon" aria-hidden="true">🔬</div>
+        <h3 class="security-item-title">Runtime threat detection</h3>
+        <p class="security-item-desc">Detects Frida, Xposed, Magisk, ADB, emulators, debuggers, and clock rollback attacks in real time. Any detection triggers immediate hard lock and a backend alert.</p>
+      </li>
+      <li class="security-item">
+        <div class="security-item-icon" aria-hidden="true">🧱</div>
+        <h3 class="security-item-title">Hardware Keystore</h3>
+        <p class="security-item-desc">All tokens stored in Android Keystore with StrongBox/TEE hardware binding. Keys are physically unextractable — immune to EMMC dump and cold boot attacks.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- WHO WE SERVE -->
-<section id="clients">
+<section id="clients" aria-labelledby="clients-title">
   <div class="section-inner">
     <div class="section-eyebrow">Who we serve</div>
-    <div class="section-title">Built for every player<br>in device financing</div>
+    <h2 id="clients-title" class="section-title">Built for every player<br>in device financing</h2>
     <p class="section-sub">From SACCOs distributing 50 phones a month to telcos managing hundreds of thousands of devices — FleetDesk scales with you.</p>
-    <div class="clients-grid">
-      <div class="client-card">
-        <div class="client-icon">🏦</div>
-        <div class="client-name">Microfinance institutions</div>
-        <div class="client-desc">Add device financing to your loan portfolio with automated enforcement and repayment tracking.</div>
-      </div>
-      <div class="client-card">
-        <div class="client-icon">📡</div>
-        <div class="client-name">Telcos & mobile operators</div>
-        <div class="client-desc">Run device subsidy programs like Lipa Mdogo Mdogo with enterprise-grade locking and M-Pesa integration.</div>
-      </div>
-      <div class="client-card">
-        <div class="client-icon">🏪</div>
-        <div class="client-name">Device distributors</div>
-        <div class="client-desc">Offer installment plans to your customers without building any infrastructure — we handle everything.</div>
-      </div>
-      <div class="client-card">
-        <div class="client-icon">🤝</div>
-        <div class="client-name">SACCOs & cooperatives</div>
-        <div class="client-desc">Enable member device financing with automatic enforcement tied directly to member accounts.</div>
-      </div>
-    </div>
+    <ul class="clients-grid">
+      <li class="client-card">
+        <div class="client-icon" aria-hidden="true">🏦</div>
+        <h3 class="client-name">Microfinance institutions</h3>
+        <p class="client-desc">Add device financing to your loan portfolio with automated enforcement and repayment tracking.</p>
+      </li>
+      <li class="client-card">
+        <div class="client-icon" aria-hidden="true">📡</div>
+        <h3 class="client-name">Telcos & mobile operators</h3>
+        <p class="client-desc">Run device subsidy programs like Lipa Mdogo Mdogo with enterprise-grade locking and M-Pesa integration.</p>
+      </li>
+      <li class="client-card">
+        <div class="client-icon" aria-hidden="true">🏪</div>
+        <h3 class="client-name">Device distributors</h3>
+        <p class="client-desc">Offer installment plans to your customers without building any infrastructure — we handle everything.</p>
+      </li>
+      <li class="client-card">
+        <div class="client-icon" aria-hidden="true">🤝</div>
+        <h3 class="client-name">SACCOs & cooperatives</h3>
+        <p class="client-desc">Enable member device financing with automatic enforcement tied directly to member accounts.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- TECH STACK -->
-<section id="tech" class="tech">
+<section id="tech" class="tech" aria-labelledby="tech-title">
   <div class="section-inner">
     <div class="section-eyebrow">Technology</div>
-    <div class="section-title">Built on infrastructure<br>Africa runs on</div>
+    <h2 id="tech-title" class="section-title">Built on infrastructure<br>Africa runs on</h2>
     <p class="section-sub">Every component chosen for reliability in low-connectivity, high-volume environments — from Nairobi's CBD to rural Kisumu.</p>
-    <div class="tech-grid">
-      <div class="tech-item">
-        <div class="tech-icon">📱</div>
+    <ul class="tech-grid">
+      <li class="tech-item">
+        <div class="tech-icon" aria-hidden="true">📱</div>
         <div>
-          <div class="tech-name">Native Kotlin — Android</div>
-          <div class="tech-role">Deep OS access for Accessibility Service, Device Owner, and hardware fingerprinting</div>
+          <h3 class="tech-name">Native Kotlin — Android</h3>
+          <p class="tech-role">Deep OS access for Accessibility Service, Device Owner, and hardware fingerprinting</p>
         </div>
-      </div>
-      <div class="tech-item">
-        <div class="tech-icon">🔥</div>
+      </li>
+      <li class="tech-item">
+        <div class="tech-icon" aria-hidden="true">🔥</div>
         <div>
-          <div class="tech-name">Firebase + Cloud Functions</div>
-          <div class="tech-role">Firestore + FCM — real-time unlock pipeline, serverless billing logic</div>
+          <h3 class="tech-name">Firebase + Cloud Functions</h3>
+          <p class="tech-role">Firestore + FCM — real-time unlock pipeline, serverless billing logic</p>
         </div>
-      </div>
-      <div class="tech-item">
-        <div class="tech-icon">💬</div>
+      </li>
+      <li class="tech-item">
+        <div class="tech-icon" aria-hidden="true">💬</div>
         <div>
-          <div class="tech-name">Africa's Talking SMS</div>
-          <div class="tech-role">Dedicated shortcode, HMAC unlock codes, zero-internet fallback delivery</div>
+          <h3 class="tech-name">Africa's Talking SMS</h3>
+          <p class="tech-role">Dedicated shortcode, HMAC unlock codes, zero-internet fallback delivery</p>
         </div>
-      </div>
-      <div class="tech-item">
-        <div class="tech-icon">💚</div>
+      </li>
+      <li class="tech-item">
+        <div class="tech-icon" aria-hidden="true">💚</div>
         <div>
-          <div class="tech-name">M-Pesa Daraja API</div>
-          <div class="tech-role">Webhook-driven payment verification — triggers unlock in real time</div>
+          <h3 class="tech-name">M-Pesa Daraja API</h3>
+          <p class="tech-role">Webhook-driven payment verification — triggers unlock in real time</p>
         </div>
-      </div>
-      <div class="tech-item">
-        <div class="tech-icon">⚡</div>
+      </li>
+      <li class="tech-item">
+        <div class="tech-icon" aria-hidden="true">⚡</div>
         <div>
-          <div class="tech-name">ESP32 + SIM800L — IoT</div>
-          <div class="tech-role">GSM relay control unit for SolarLock — power cutoff, tamper detection, usage metering</div>
+          <h3 class="tech-name">ESP32 + SIM800L — IoT</h3>
+          <p class="tech-role">GSM relay control unit for SolarLock — power cutoff, tamper detection, usage metering</p>
         </div>
-      </div>
-      <div class="tech-item">
-        <div class="tech-icon">📊</div>
+      </li>
+      <li class="tech-item">
+        <div class="tech-icon" aria-hidden="true">📊</div>
         <div>
-          <div class="tech-name">React — FleetDesk</div>
-          <div class="tech-role">Admin dashboard, agent portal, white-label ready, hosted on Firebase</div>
+          <h3 class="tech-name">React — FleetDesk</h3>
+          <p class="tech-role">Admin dashboard, agent portal, white-label ready, hosted on Firebase</p>
         </div>
-      </div>
-    </div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -1715,29 +1881,31 @@
 </section>
 
 <!-- CTA / DEMO -->
-<section id="demo" class="cta-section">
+<section id="demo" class="cta-section" aria-labelledby="demo-title">
   <div class="section-inner" style="text-align:center;">
     <div class="section-eyebrow" style="color:var(--green-mid);">Get started</div>
-    <div class="section-title" style="color:var(--white); margin: 0 auto 1rem;">Ready to deploy PAYG<br>financing in Kenya?</div>
+    <h2 id="demo-title" class="section-title" style="color:var(--white); margin: 0 auto 1rem;">Ready to deploy PAYG<br>financing in Kenya?</h2>
     <p class="section-sub" style="margin:0 auto 2.5rem;">Tell us about your use case. We'll get back within one business day with a tailored proposal — no generic sales deck.</p>
     <a href="https://cal.com/nairobytes-icngqa/payg-demo" class="btn-primary" style="padding: 13px 24px; font-size: 14px;" target="_blank" rel="noopener">Book a demo →</a>
     <p class="cta-note">No commitment required · Opens Cal.com scheduler</p>
     <div class="cta-alts">
       <a href="mailto:nairobytes@gmail.com" class="cta-alt">
-        <span class="cta-alt-icon">✉️</span> nairobytes@gmail.com
+        <span class="cta-alt-icon" aria-hidden="true">✉️</span> nairobytes@gmail.com
       </a>
       <a href="tel:+254794570888" class="cta-alt">
-        <span class="cta-alt-icon">📞</span> +254 794 570 888
+        <span class="cta-alt-icon" aria-hidden="true">📞</span> +254 794 570 888
       </a>
       <a href="https://www.nairobytes.co.ke" class="cta-alt" target="_blank">
-        <span class="cta-alt-icon">🌐</span> nairobytes.co.ke
+        <span class="cta-alt-icon" aria-hidden="true">🌐</span> nairobytes.co.ke
       </a>
     </div>
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
-<footer>
+<footer role="contentinfo">
   <div class="footer-inner">
     <div>
       <a href="#" class="nav-logo" style="text-decoration:none; display:inline-flex;">
